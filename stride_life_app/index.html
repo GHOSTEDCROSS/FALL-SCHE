@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- Mobile-first viewport settings with iPhone safe area support -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Stride - Personal Productivity OS</title>
+  
+  <!-- Apple iOS Native PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stride">
+  <meta name="theme-color" content="#0b0f19">
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Header Bar -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h1 class="app-name">Stride OS</h1>
+        <p class="app-subtitle" id="headerSubtitleDate">Monday, Sep 7</p>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme" id="themeBtn">🌙</button>
+      <button class="icon-btn" onclick="openModal('modalSettings')" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Main View Screens Container -->
+  <main class="app-viewport">
+
+    <!-- 1. HOME DASHBOARD TAB -->
+    <section id="tab-home" class="view-panel active">
+      <!-- Greeting Card -->
+      <div class="card hero-card">
+        <div class="hero-header">
+          <div>
+            <h2 class="greeting-title" id="homeGreeting">Good Morning, Imad 👋</h2>
+            <p class="greeting-date" id="homeFullDate">Monday, September 7, 2026</p>
+          </div>
+          <div class="progress-ring-container">
+            <svg class="progress-ring" width="54" height="54">
+              <circle class="progress-ring-bg" stroke="var(--border-color)" stroke-width="4" fill="transparent" r="22" cx="27" cy="27"/>
+              <circle class="progress-ring-fill" id="homeProgressRing" stroke="var(--accent-primary)" stroke-width="4" fill="transparent" r="22" cx="27" cy="27" stroke-dasharray="138" stroke-dashoffset="138"/>
+            </svg>
+            <span class="progress-ring-text" id="homeProgressPct">0%</span>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <p id="dailyQuoteText">"Focus on progress, not perfection. Every step forward counts."</p>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="quick-stats-grid">
+          <div class="stat-box">
+            <span class="stat-emoji">⏰</span>
+            <div>
+              <label>Wake Up</label>
+              <span id="homeWakeTime">7:00 AM</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-emoji">🎓</span>
+            <div>
+              <label>Next Class</label>
+              <span id="homeNextClass">General Chemistry</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-emoji">📝</span>
+            <div>
+              <label>Tasks Pending</label>
+              <span id="homeTasksCount">3 Pending</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-emoji">💼</span>
+            <div>
+              <label>Work Shift</label>
+              <span id="homeWorkShift">Off Today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="quick-actions-row">
+        <button class="action-btn" onclick="openAddTaskModal()">
+          <span>+ Task</span>
+        </button>
+        <button class="action-btn" onclick="openAddNoteModal()">
+          <span>📝 Note</span>
+        </button>
+        <button class="action-btn" onclick="switchTab('focus')">
+          <span>⏱️ Focus</span>
+        </button>
+      </div>
+
+      <!-- Today's Schedule Timeline Preview -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📅 Today's Timeline</h3>
+          <button class="text-btn" onclick="switchTab('schedule')">See All ▶</button>
+        </div>
+        <div class="timeline-container" id="homeTimelineList">
+          <!-- Timeline nodes rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Urgent Deadlines Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⚠️ Urgent Assignments</h3>
+          <button class="text-btn" onclick="switchTab('tasks')">Tasks ▶</button>
+        </div>
+        <div id="homeUrgentTasksContainer">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEMESTER PLANNER & CALENDAR TAB -->
+    <section id="tab-planner" class="view-panel">
+      <div class="card">
+        <div class="calendar-header">
+          <h3 id="plannerMonthTitle" style="font-size: 1.15rem; font-weight: 800;">September 2026</h3>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn-secondary" onclick="changeMonth(-1)">◀</button>
+            <button class="btn-secondary" onclick="changeMonth(1)">▶</button>
+            <button class="btn-primary" onclick="openAddEventModal()">+ Event</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid-head">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="calendar-grid" id="plannerDaysGrid">
+          <!-- Calendar cells rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Selected Day Details Card -->
+      <div class="card" id="dayDetailCard">
+        <div class="card-header">
+          <h3 class="card-title" id="dayDetailTitle">Schedule Details</h3>
+          <button class="btn-secondary" onclick="openAddEventModal()">+ Add Item</button>
+        </div>
+        <div id="dayDetailContent">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DAILY SCHEDULE TIMELINE TAB -->
+    <section id="tab-schedule" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⏰ Full Day Timeline</h3>
+          <button class="btn-primary" onclick="openAddEventModal()">+ Custom Activity</button>
+        </div>
+        <div class="timeline-container" id="fullTimelineContainer">
+          <!-- Full day timeline rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TASKS & ASSIGNMENTS TAB -->
+    <section id="tab-tasks" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">✅ Tasks & Assignments</h3>
+          <button class="btn-primary" onclick="openAddTaskModal()">+ New Task</button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="filter-chips-row" id="taskFiltersRow">
+          <button class="chip active" onclick="filterTasks('all')">All</button>
+          <button class="chip" onclick="filterTasks('pending')">Pending</button>
+          <button class="chip" onclick="filterTasks('high')">🔥 High</button>
+          <button class="chip" onclick="filterTasks('completed')">Done</button>
+        </div>
+
+        <div id="tasksListContainer">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLASSES & COURSES TAB -->
+    <section id="tab-classes" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📚 Course Catalog</h3>
+          <button class="btn-primary" onclick="openAddClassModal()">+ Course</button>
+        </div>
+        <div id="classesListContainer">
+          <!-- Class cards rendered by JS -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🗓️ Weekly Class Grid</h3>
+        </div>
+        <div class="weekly-mini-grid" id="weeklyMiniGrid">
+          <!-- Weekly schedule grid rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HABITS & ROUTINES TAB -->
+    <section id="tab-habits" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔄 Daily Habit Tracker</h3>
+          <button class="btn-primary" onclick="openAddHabitModal()">+ Habit</button>
+        </div>
+
+        <div id="habitsListContainer">
+          <!-- Habit items rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GOALS TAB -->
+    <section id="tab-goals" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Personal Goals</h3>
+          <button class="btn-primary" onclick="openAddGoalModal()">+ Goal</button>
+        </div>
+
+        <div id="goalsListContainer">
+          <!-- Goal cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOCUS MODE (POMODORO) TAB -->
+    <section id="tab-focus" class="view-panel">
+      <div class="card focus-card">
+        <div class="focus-mode-badge">🎯 Deep Work Mode</div>
+        
+        <div class="timer-display" id="pomodoroTimer">25:00</div>
+        <div class="timer-label" id="pomodoroStateLabel">Pomodoro Focus Session</div>
+
+        <div class="timer-controls">
+          <button class="btn-primary timer-btn" onclick="togglePomodoroTimer()" id="pomodoroStartBtn">▶ Start</button>
+          <button class="btn-secondary timer-btn" onclick="resetPomodoroTimer()">🔄 Reset</button>
+        </div>
+
+        <div class="focus-stats-pill">
+          <span>🔥 Completed Sessions Today: <strong id="pomodoroSessionCount">0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NOTES TAB -->
+    <section id="tab-notes" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📝 Professor & Quick Notes</h3>
+          <button class="btn-primary" onclick="openAddNoteModal()">+ Note</button>
+        </div>
+        <div id="notesListContainer">
+          <!-- Notes rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- iOS Style Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="nav-btn active" onclick="switchTab('home')" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-btn" onclick="switchTab('planner')" data-tab="planner">
+      <span class="nav-icon">📅</span>
+      <span class="nav-label">Planner</span>
+    </div>
+    <div class="nav-btn" onclick="switchTab('tasks')" data-tab="tasks">
+      <span class="nav-icon">✅</span>
+      <span class="nav-label">Tasks</span>
+    </div>
+    <div class="nav-btn" onclick="switchTab('classes')" data-tab="classes">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Classes</span>
+    </div>
+    <div class="nav-btn" onclick="switchTab('habits')" data-tab="habits">
+      <span class="nav-icon">🔄</span>
+      <span class="nav-label">Habits</span>
+    </div>
+    <div class="nav-btn" onclick="switchTab('focus')" data-tab="focus">
+      <span class="nav-icon">⏱️</span>
+      <span class="nav-label">Focus</span>
+    </div>
+  </nav>
+
+  <!-- MODALS -->
+
+  <!-- MODAL: SETTINGS & DATA -->
+  <div class="modal-overlay" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ Settings & Data Backup</h3>
+        <button class="close-btn" onclick="closeModal('modalSettings')">&times;</button>
+      </div>
+      
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="settingUserName" class="form-control" value="Imad">
+      </div>
+
+      <div class="form-group">
+        <label>Default Wake-Up Time</label>
+        <input type="time" id="settingWakeTime" class="form-control" value="07:00">
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+        <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+        <button class="btn-secondary" onclick="exportDataJSON()">📥 Export Data (JSON)</button>
+        <button class="btn-secondary" onclick="triggerImportJSON()">📤 Import Data (JSON)</button>
+        <input type="file" id="importFileInput" style="display: none;" accept=".json" onchange="handleImportFile(event)">
+        <button class="btn-secondary" style="color: var(--accent-danger); border-color: rgba(239,68,68,0.3);" onclick="confirmResetData()">⚠️ Reset All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD TASK -->
+  <div class="modal-overlay" id="modalAddTask">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Task</h3>
+        <button class="close-btn" onclick="closeModal('modalAddTask')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveTask(event)">
+        <div class="form-group">
+          <label>Task Title</label>
+          <input type="text" id="taskTitleInput" class="form-control" placeholder="e.g. Chemistry Homework 1" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Course / Category</label>
+            <select id="taskClassSelect" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="taskPrioritySelect" class="form-control">
+              <option value="High">🔥 High</option>
+              <option value="Medium" selected>⚡ Medium</option>
+              <option value="Low">🌱 Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="taskDueDateInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Est. Hours</label>
+            <input type="text" id="taskEstTimeInput" class="form-control" placeholder="e.g. 2 Hours">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NOTE -->
+  <div class="modal-overlay" id="modalAddNote">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📝 Add Professor Note</h3>
+        <button class="close-btn" onclick="closeModal('modalAddNote')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveNote(event)">
+        <div class="form-group">
+          <label>Title / Subject</label>
+          <input type="text" id="noteTitleInput" class="form-control" placeholder="e.g. Chemistry Lab Goggles Rule" required>
+        </div>
+        <div class="form-group">
+          <label>Course</label>
+          <select id="noteClassSelect" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>Instructions / Notes</label>
+          <textarea id="noteContentInput" class="form-control" rows="4" placeholder="Type details given by professor..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Note</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CLASS -->
+  <div class="modal-overlay" id="modalAddClass">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Course</h3>
+        <button class="close-btn" onclick="closeModal('modalAddClass')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveClass(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Course Name</label>
+            <input type="text" id="classNameInput" class="form-control" placeholder="e.g. General Chemistry I" required>
+          </div>
+          <div class="form-group">
+            <label>Code</label>
+            <input type="text" id="classCodeInput" class="form-control" placeholder="e.g. CHE-1510" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Professor</label>
+            <input type="text" id="classProfInput" class="form-control" placeholder="e.g. Konadu, D">
+          </div>
+          <div class="form-group">
+            <label>Room / Bldg</label>
+            <input type="text" id="classRoomInput" class="form-control" placeholder="e.g. Auburn Hills B287">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Days</label>
+          <div class="days-checkboxes">
+            <label class="day-chip"><input type="checkbox" value="Mon" class="classDayCB"> Mon</label>
+            <label class="day-chip"><input type="checkbox" value="Tue" class="classDayCB"> Tue</label>
+            <label class="day-chip"><input type="checkbox" value="Wed" class="classDayCB"> Wed</label>
+            <label class="day-chip"><input type="checkbox" value="Thu" class="classDayCB"> Thu</label>
+            <label class="day-chip"><input type="checkbox" value="Fri" class="classDayCB"> Fri</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Time</label>
+            <input type="time" id="classStartTime" class="form-control" value="12:00">
+          </div>
+          <div class="form-group">
+            <label>End Time</label>
+            <input type="time" id="classEndTime" class="form-control" value="13:20">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Course</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD EVENT -->
+  <div class="modal-overlay" id="modalAddEvent">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Event / Activity</h3>
+        <button class="close-btn" onclick="closeModal('modalAddEvent')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveEvent(event)">
+        <div class="form-group">
+          <label>Event Name</label>
+          <input type="text" id="eventTitleInput" class="form-control" placeholder="e.g. Physics Midterm / Library Study" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="eventDateInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="eventCategorySelect" class="form-control">
+              <option value="Important">Exam / Midterm</option>
+              <option value="Homework">Homework</option>
+              <option value="Study">Study Session</option>
+              <option value="Gym">Gym / Workout</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Time</label>
+            <input type="time" id="eventStartTime" class="form-control" value="14:00">
+          </div>
+          <div class="form-group">
+            <label>End Time</label>
+            <input type="time" id="eventEndTime" class="form-control" value="16:00">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Event</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD HABIT -->
+  <div class="modal-overlay" id="modalAddHabit">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Habit</h3>
+        <button class="close-btn" onclick="closeModal('modalAddHabit')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveHabit(event)">
+        <div class="form-group">
+          <label>Habit Name</label>
+          <input type="text" id="habitTitleInput" class="form-control" placeholder="e.g. Read 15 mins / Drink 3L Water" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Habit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD GOAL -->
+  <div class="modal-overlay" id="modalAddGoal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Goal</h3>
+        <button class="close-btn" onclick="closeModal('modalAddGoal')">&times;</button>
+      </div>
+      <form onsubmit="handleSaveGoal(event)">
+        <div class="form-group">
+          <label>Goal Description</label>
+          <input type="text" id="goalTitleInput" class="form-control" placeholder="e.g. Get A in General Chemistry" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Save Goal</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
